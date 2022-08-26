@@ -1,40 +1,48 @@
 ## Oppsett av prosjektet
 
 1. *Klon* (last ned en kopi) repositoriet.
-Dette gjør du ved å kjøre `git clone git@github.com:echo-webkom/echo-web-frontend` i terminalen.
+Dette gjør du ved å kjøre `git clone git@github.com:echo-webkom/echo-web` i terminalen.
 
-2. Etter du har gjort dette, kan du navigere deg til prosjektmappen (om du fortsatt er i terminalen gjør du dette med `cd echo-web-frontend`). Deretter må du installere 'dependencies'. Dette er eksterne bibliotek og kode som prosjektet trenger for å kjøre. Vi bruker [**yarn**](https://yarnpkg.org) som vår 'package manager' (verktøy som holder styr på dependencies). Følg instruksene på deres sider for å installere **yarn**. Installer dependencies ved å kjøre kommandoen `yarn` i samme mappe som prosjektet.
-
-3. Deretter kan du kjøre `yarn dev` for starte en lokal server som viser nettsiden. Gå inn på https://localhost:3000 i en nettleser for å få opp nettsiden.
+2. Etter du har gjort dette, kan du navigere deg til prosjektmappen (om du fortsatt er i terminalen gjør du dette med `cd echo-web`). Deretter må du installere 'dependencies'. Dette er eksterne bibliotek og kode som prosjektet trenger for å kjøre. Vi bruker [**yarn**](https://yarnpkg.org) som vår 'package manager' (verktøy som holder styr på dependencies). Følg instruksene på deres sider for å installere **yarn**. Installer dependencies ved å kjøre kommandoen `yarn` i samme mappe som prosjektet.
 
 ## Git og Github
 
-I Webkom sine prosjekter bruker vi litt forskjellige måter for å strukturere branches i Git:
-- Backend bruker **Git Flow**.
-- Frontend og CMS bruker **Continuous Integration**.
+I Webkom sine prosjekter bruker vi **Continuous Integration** og **Conventional Commits** for å strukturere branches i Git.
 
-### Backend (Git Flow)
-Git Flow er en måte å strukturere branches på med Git for å gi best mulig arbeidsflyt og minst mulig merge-konflikter.
+### Continuous Integration
 
-<img alt="Git Flow-diagram" src="https://jeffkreeftmeijer.com/images/gitflow.gif" width="400" />
+Med denne modellen (også kalt CI), brancher man fra hovedbranchen (gjerne `master`), og alle endringer merges rett inn der.
+All kode som ligger i `master` er 'live', altså blir koden der pushet ut til serverene våre og kan sees på nettsiden.
 
-Hvordan branches fungerer i Git Flow, kort oppsumert:
-- `master`: koden som er ute i *prod* (kort produksjon/production), altså all kode som er live på, i dette tilfelle, [echo.uib.no](https://echo.uib.no).
-- `develop`: koden som blir jobbet på, men ikke er helt klar for prod enda. Dette er *default branch'en*.
-- `feature/*`: forskjellig funksjonalitet som blir jobbet på. Disse branchene blir merget inn i `develop` når funksjonaliteten er ferdig utviklet.
-- `fix/*`: samme som `feature/*`, bare for bugfiksing o.l.
-- `hotfix/*`: kritiske oppdateringer av koden som må rett inn i `master` så fort som mulig. Disse branchene **skal** også merges inn i `develop` slik at `develop` også har de seneste oppdateringene.
-- `release`: Denne brukes ikke i noen av våre prosjekter per nå, men er egentlig dit kode fra `develop` skal før den merges inn i `master`. Idéen bak det er at det kan hende man må fikse eventuelle småting eller teste litt ekstra før ting går ut i prod.
+**Conventional Commits** er en måte å navngi brancher på, som gir mening mtp. hvilke endringer som har blitt gjort.
 
-Om du vil lese mer om **Git Flow**, sjekk ut [denne](https://nvie.com/posts/a-successful-git-branching-model/) artikkelen.
+Dette gir oss to hovedtyper av branch-navn:
+### `master`
+Koden som er ute i *prod* (kort produksjon/production), altså all kode som er live. All kode fra andre branches merges inn i denne.
 
-### Continuous Integration (Frontend og CMS)
+### Andre navn
 
-Med denne modellen (også kalt CI), fjerner man `develop` og alle endringer går rett til hovedbranchen (gjerne `master`).
-Altså har vi **tre** forskjellige typer branches:
-- `master` (eller `production` i CMS): koden som er ute i *prod* (kort produksjon/production), altså all kode som er live. All kode fra andre branches merges inn i denne.
-- `feature/*`: forskjellig funksjonalitet som blir jobbet på. Disse branchene blir merget inn i `master` når funksjonaliteten er ferdig utviklet.
-- `fix/*`: samme som `feature/*`, bare for bugfiksing o.l.
+`build/*`: endringer som påvirker byggesystemet eller eksterne avhengigheter.
+
+`chore/*`: andre endringer som ikke endrer kilde eller testfiler.
+
+`ci/*`: endringer til CI-konfigurasjon eller skripts.
+
+`docs/*`: endringer på dokumentasjon.
+
+`feat/*`: en ny feature.
+
+`fix/*`: en bugfiks.
+
+`perf/*`: endringer som forbedrer ytelse.
+
+`refactor/*`: endringer som ikke fikser en bug eller legger til en feature.
+
+`revert/*`: tilbakestille tidligere endringer.
+
+`style/*`: endringer som ikke påvirker meningen av koden (mellomrom, formattering, osv...)
+
+`test/*`: legge til manglende tester eller fikse eksisterende tester.
 
 ### ALTTID HUSK Å 'PULL' FØR DU GJØR NOE SOM HELST
 
@@ -48,9 +56,10 @@ Dette kan du fikse ved å kjøre `yarn`.
 
 ### Jeg skal jobbe på ny funksjonalitet/fikse en bug.
 
-1. Finn ut om du er på standard-branchen (`master` for frontend, `develop` for backend eller `production` for CMS), ved å kjøre `git branch`. Dersom du ikke er det, kan du kjøre `git checkout branch_navn_her`, for å komme deg dit.
+1. Finn ut om du er på standard-branchen (`master`), ved å kjøre `git branch`. Dersom du ikke er det, kan du kjøre `git checkout branch_navn_her`, for å komme deg dit.
 
-2. Om du skal utvikle ny funksjonalitet, kaller du den nye branchen din for f.eks. `feature/det-du-skal-utvikle`. Om du skal fikse en bug, kaller du den nye branchen din for f.eks. `fix/bugen-du-skal-fikse`. Prøv å finn på et deskriptivt og kort navn på branchen. For å lage og komme deg til en ny branch, kan du skrive f.eks. `git checkout -b feature/ny-kul-funskjonalitet`.
+2. Navgi branchen din etter **Conventional Commits**, se over. Om du f.eks. skal utvikle ny funksjonalitet, kan du kalle branchen for
+`feat/add-cool-thing`.
 
 Når du har gjort dette, kan du begynne å skrive kode!
 
@@ -59,7 +68,7 @@ Når du har gjort dette, kan du begynne å skrive kode!
 Først må du 'committe' (lagre) endringene dine lokalt.
 
 **NB**
-Ikke commit direkte til `develop`, `master` eller `production` branchene!
+Ikke commit direkte til `master`-branchen!
 Før du committer, sjekk hvilken branch du er på ved å kjøre `git branch`.
 Er du på feil branch, kan du kjøre `git checkout navn-på-branch` for å komme deg til en annen branch.
 
@@ -73,11 +82,11 @@ Du kan lagre så mange commits du vil lokalt, men ofte vil man få de opp på Gi
 
 ### Jeg er fornøyd med mine commits, og vil få de opp på GitHub
 
-1. Sjekk hvilken branch du er på ved å kjøre `git branch`. Si at vi f.eks. er på branchen `feature/new-bedpres-form`. Vi kan sjekke at våre nyeste commits er lagret ved å kjøre `git log`.
+1. Sjekk hvilken branch du er på ved å kjøre `git branch`. Si at vi f.eks. er på branchen `feat/new-bedpres-form`. Vi kan sjekke at våre nyeste commits er lagret ved å kjøre `git log`.
 
-2. For å 'pushe' (laste opp) de nyeste commitsene vi har lokalt til GitHub, kan vi da kjøre `git push --set-upstream origin feature/new-bedreps-form`
+2. For å 'pushe' (laste opp) de nyeste commitsene vi har lokalt til GitHub, kan vi da kjøre `git push --set-upstream origin feat/new-bedreps-form`
 
-Dersom du ikke får opp noen feilmeldinger, burde du nå kunne se den nye branchen din [her](https://github.com/echo-webkom/echo-web-frontend/branches)!
+Dersom du ikke får opp noen feilmeldinger, burde du nå kunne se den nye branchen din [her](https://github.com/echo-webkom/echo-web/branches)!
 
 
 ### Jeg har laget en pull request, men branchen min er 'out-of-date'. Hva gjør jeg?
