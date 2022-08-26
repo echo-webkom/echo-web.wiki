@@ -1,8 +1,4 @@
-## Velkommen til echo-web-frontend sin Wiki!
-
-## For studenter
-
-- [Tilbakemeldingskjema](https://forms.gle/r9LNMFjanUNP7Gph9)
+## Velkommen til echo-web sin Wiki!
 
 ## For utviklere
 
