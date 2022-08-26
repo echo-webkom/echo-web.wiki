@@ -14,7 +14,9 @@ I Webkom sine prosjekter bruker vi **Continuous Integration** og **Conventional 
 Med denne modellen (også kalt CI), brancher man fra hovedbranchen (gjerne `master`), og alle endringer merges rett inn der.
 All kode som ligger i `master` er 'live', altså blir koden der pushet ut til serverene våre og kan sees på nettsiden.
 
-**Conventional Commits** er en måte å navngi brancher på, som gir mening mtp. hvilke endringer som har blitt gjort.
+### Conventional Commits
+
+Dette er en måte å navngi brancher på, som gir mening mtp. hvilke endringer som har blitt gjort.
 
 Dette gir oss to hovedtyper av branch-navn:
 ### `master`
